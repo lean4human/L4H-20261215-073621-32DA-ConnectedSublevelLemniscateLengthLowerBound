@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "一次多项式在量词内，零次数排除。重复零点以及任意复零点位置均可出现。",
+      "clause": "polynomial-domain",
+      "conclusion": "这两项限定下界所涉及的多项式，后续连通前提和长度结论沿用同一个 p。",
+      "definitions": "p.Monic 表示首项系数为一，p.natDegree 表示以自然数表示的次数。",
+      "dependencies": "这一条款使用 Mathlib 的复数域、Polynomial、Polynomial.Monic 和 Polynomial.natDegree。",
+      "hypotheses": "p.Monic 与 1 ≤ p.natDegree 两项共同表达稿件中的正次数复首一多项式。",
+      "nonvacuity": "任意正整数 n 和任意 a∈ℂ 可取 p(z)=(z−a)ⁿ，得到次数为 n 的首一实例。",
+      "quantifiers": "全称量化 p : ℂ[X]，因而覆盖每个正次数和符合条件的全部复系数。",
+      "scope_and_credit": "原刊 §1 式 (1) 采用首一乘积形式。在复数域上，每个正次数复首一多项式都可写成这种乘积。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "达到单位模的点在等模线上。p(z)=z²−1 的两瓣在闭次水平集相接，严格次水平集分开。",
+      "clause": "strict-sublevel",
+      "conclusion": "严格次水平集连通时，蕴含式给出同一个 p 的单位等模线长度下界。",
+      "definitions": "‖p.eval z‖ 是 p 在 z 处的复模，条件 ‖p.eval z‖ < 1 定义严格单位次水平集。",
+      "dependencies": "该条款使用 Mathlib 的 Polynomial.eval、复范数及拓扑定义 IsConnected。",
+      "hypotheses": "Lean 将 IsConnected 施加于该严格次水平集，保留了第二问在原刊 §1 定义下的前提。",
+      "nonvacuity": "正次数复多项式有根，因此 E(p) 非空。取 p(z)=zⁿ 时，E(p) 还是连通的开单位圆盘。",
+      "quantifiers": "每个被量化的 p 都在整个复平面逐点求值，由不等式筛出 E(p) 的成员。",
+      "scope_and_credit": "原刊 §1 给出严格不等式，§7 分辨开集及其闭包的连通性。Zbl 书评用相同的严格条件定义 E。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "整个单位圆周的一维豪斯多夫测度为 2π。原刊 §7 的严格临界值条件保证连通情形下的单位等模线无临界点。",
+      "clause": "lemniscate-length",
+      "conclusion": "unitLemniscateLength p 是不等式的右端，表示整个单位等模线的测度。",
+      "definitions": "μH[1] 在复平面的欧氏度量下给出一维豪斯多夫测度，取值于 ENNReal。",
+      "dependencies": "定义使用 Mathlib 的 MeasureTheory 作用域、复范数、Hausdorff 测度记号 μH[1] 和 ENNReal。",
+      "hypotheses": "长度的测量集合由 ‖p.eval z‖ = 1 给出，下界另由 E(p) 连通这一前提触发。",
+      "nonvacuity": "p(z)=zⁿ 的等模线等于单位圆周，给出连通前提下具有有限正长度的实例。",
+      "quantifiers": "对每个 p，长度定义都测量复平面中满足单位模等式的全部点。",
+      "scope_and_credit": "EHP 第 12 题、Tao 的 ∂E₁(p)、Tang 的单位模集合与书评的 C 均指整个等模线。正次数下可由连续性和开映射定理确认 ∂E₁(p) 就是模等于一的点。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p(z)=zⁿ 对每个 n≥1 给出单位圆，其一维豪斯多夫测度为 2π，符合非严格下界。",
+      "clause": "lower-bound-en",
+      "conclusion": "Lean 将 2π 通过 ENNReal.ofReal 转到长度的值域，并用 ≤ 表示单位等模线长度至少为该常数。",
+      "definitions": "E(f) 取模严格小于一的点，L(f) 是模等于一的整个水平集的一维豪斯多夫测度。",
+      "dependencies": "比较式复用 unitLemniscateLength，并使用 Mathlib 的 Real.pi、ENNReal.ofReal 与扩展非负实数的次序。",
+      "hypotheses": "首一和正次数来自原刊的多项式范围，连通性施加在开集 E(f) 上，零点可以位于任意位置。",
+      "nonvacuity": "p(z)=(z−a)ⁿ 的严格次水平集为以 a 为中心的开单位圆盘，连通前提在每个正次数都可实现。",
+      "quantifiers": "对于每个正整数次数，量词覆盖该次数的全部复首一多项式。",
+      "scope_and_credit": "下界对应 EHP 第 12 题第二问。Zbl 0090.01601、Tao §1.1 和 Tang 引理 5.2 均确认 Pommerenke 1959 年论文中的同一结果。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p(z)=zⁿ 对每个 n≥1 给出单位圆，其一维豪斯多夫测度为 2π，符合非严格下界。",
+      "clause": "lower-bound-zh",
+      "conclusion": "中文题面的“至少”由 ≤ 表达，常数 2π 在 Lean 中写为 ENNReal.ofReal (2 * Real.pi)。",
+      "definitions": "E(f) 取模严格小于一的点，L(f) 是模等于一的整个水平集的一维豪斯多夫测度。",
+      "dependencies": "比较式复用 unitLemniscateLength，并使用 Mathlib 的 Real.pi、ENNReal.ofReal 与扩展非负实数的次序。",
+      "hypotheses": "首一和正次数来自原刊的多项式范围，连通性施加在开集 E(f) 上，零点可以位于任意位置。",
+      "nonvacuity": "p(z)=(z−a)ⁿ 的严格次水平集为以 a 为中心的开单位圆盘，连通前提在每个正次数都可实现。",
+      "quantifiers": "对于每个正整数次数，量词覆盖该次数的全部复首一多项式。",
+      "scope_and_credit": "中文稿保留原问的假设和比较方向。Pommerenke 的已证下界可由 Zbl 书评正文、Tao §1.1 及 Tang 引理 5.2 核对。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "eaa28fa080d8f341f54c668c93461db1c7d5a383199833c4c0f6c72246a363d4",
+  "repository": "lean4human/L4H-20261215-073621-32DA-ConnectedSublevelLemniscateLengthLowerBound",
+  "reviewer_operation": "site-review-MLTdE3yK6a6phBZWtRXC7xyro5OPzynIi-B3GoHNHlY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原刊第 142 页第二问询问严格次水平集连通时单位等模线长度是否至少为 2π，第 125 页补足首一多项式和 E(f) 的定义。冻结声明保留了完整的全称蕴含式。肯定答复证明该式，否定答复给出满足假设且长度小于 2π 的多项式。Pommerenke 条目的 DOI、印刷页段和命题描述可与书评中的明文结论一一对应，足以识别既有解答。出版站本次提供 HTML，原证在页段中的具体位置和编号仍待原文核实。",
+  "source_digest": "c6f9a3d78716d991af7626f1d23190f218824df9eb389177e0042e41f2932cd2",
+  "target_id": "proposition"
+}

@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "212d7aeb4ef6b34129ae636d17809a4ec928be382239d211a9f5979806004a97",
-      "source": {
-        "revision": "8ece867ad1f475826c6efafa6902b446ce8263ed",
-        "path": "README.md",
-        "sha256": "c6f9a3d78716d991af7626f1d23190f218824df9eb389177e0042e41f2932cd2",
-        "authors": [
-          "Paul Erdős",
-          "Fritz Herzog",
-          "George Piranian"
-        ],
-        "locator": "§6, printed p. 142 (PDF p. 18), Problem 12, second question. §1, p. 125, defines the strict unit sublevel set.",
-        "prior_credit": "Tao and Tang attribute the affirmative answer to Christian Pommerenke’s 1959 paper. A monic power of the variable attains equality. Tao 和 Tang 均将肯定解答归于 Christian Pommerenke 的 1959 年论文。变量的首一幂给出等号。"
-      },
       "reading": {
         "en": {
           "statement": "If the strict unit sublevel set $E(f)$ is connected, is the length $L(f)$ of the unit lemniscate at least $2\\pi$?",
@@ -37,7 +23,45 @@
           "title": "Erdős、Herzog 和 Piranian 关于连通次水平集的单位等模线长度下界",
           "value": "这个目标固定了严格单位次水平集连通时的最优长度下界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "模等于 1 的点计入单位等模线。每个正次数的平移首一幂给出等号，包含一次多项式。",
+        "correspondence": {
+          "conclusion": "整个单位等模线的一维豪斯多夫测度至少为 2π。",
+          "correspondence": "固定 README 和 wishpool_target_prop 均保留复系数、首一、正次数、严格次水平集连通性与非严格长度下界。",
+          "definitions": "原刊 §1 式 (1) 定义复首一多项式，紧随其后的文字定义 E(f)={z∈ℂ | |f(z)|<1}。第 12 题将单位等模线写为 |f(z)|=1。",
+          "hypotheses": "f 是正次数的复首一多项式，并且它的严格单位次水平集 E(f) 连通。",
+          "reviewer": "site-review-MLTdE3yK6a6phBZWtRXC7xyro5OPzynIi-B3GoHNHlY",
+          "scope": "复核对象为第 12 题第二问的原文、双语稿、Lean 声明与解答引文。第 12 题第一问处理同次最大长度，第三问在零点受限时求长度下确界。",
+          "source_statement": "EHP 1958 §6 印刷第 142 页第 12 题第二问 “Is the length at least 2π, if E is connected?”"
+        },
+        "dependencies": "静态核对冻结声明中的 Mathlib 导入、复多项式求值、IsConnected、μH[1] 和 ENNReal.ofReal。",
+        "domains": "多项式属 ℂ[X]，取值点属 ℂ，次数属 ℕ，单位等模线的测度属 ENNReal。",
+        "evidence": {
+          "audit_sha256": "53d58640dae8ff3c44edfdbf14b71f9ee762b1bbe237cfa707fb0aa544ac593d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "eaa28fa080d8f341f54c668c93461db1c7d5a383199833c4c0f6c72246a363d4"
+        },
+        "nonvacuity": "每个正次数的复多项式都有根，因而严格次水平集非空。p(z)=zⁿ 给出满足连通前提的实例。",
+        "preparer": "site-publication-8ece867ad1f475826c6efafa6902b446ce8263ed",
+        "reviewer": "site-review-MLTdE3yK6a6phBZWtRXC7xyro5OPzynIi-B3GoHNHlY",
+        "source_sha256": "c6f9a3d78716d991af7626f1d23190f218824df9eb389177e0042e41f2932cd2",
+        "target_digest": "212d7aeb4ef6b34129ae636d17809a4ec928be382239d211a9f5979806004a97"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Fritz Herzog",
+          "George Piranian"
+        ],
+        "locator": "§6, printed p. 142 (PDF p. 18), Problem 12, second question. §1, p. 125, defines the strict unit sublevel set.",
+        "path": "README.md",
+        "prior_credit": "Tao and Tang attribute the affirmative answer to Christian Pommerenke’s 1959 paper. A monic power of the variable attains equality. Tao 和 Tang 均将肯定解答归于 Christian Pommerenke 的 1959 年论文。变量的首一幂给出等号。",
+        "revision": "8ece867ad1f475826c6efafa6902b446ce8263ed",
+        "sha256": "c6f9a3d78716d991af7626f1d23190f218824df9eb389177e0042e41f2932cd2"
+      },
+      "state": "ready",
+      "target_digest": "212d7aeb4ef6b34129ae636d17809a4ec928be382239d211a9f5979806004a97"
     }
   }
 }
