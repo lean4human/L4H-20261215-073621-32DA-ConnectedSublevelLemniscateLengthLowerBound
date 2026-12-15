@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-073621-32DA-ConnectedSublevelLemniscateLengthLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "212d7aeb4ef6b34129ae636d17809a4ec928be382239d211a9f5979806004a97",
+      "source": {
+        "revision": "056f8f214273d0e9e0b8bc79d77def4e08119480",
+        "path": "README.md",
+        "sha256": "2b0db9dbff47820a935a487f2646491e48b2c6aaf50080a09d364fe4c248a789",
+        "authors": [
+          "Paul Erdős",
+          "Fritz Herzog",
+          "George Piranian"
+        ],
+        "locator": "§6, printed p. 142 (PDF p. 18), Problem 12, second question. §1, p. 125, defines the strict unit sublevel set.",
+        "prior_credit": "Tao and Tang attribute the affirmative answer to Christian Pommerenke’s 1959 paper. A monic power of the variable attains equality. Tao 和 Tang 均将肯定解答归于 Christian Pommerenke 的 1959 年论文。变量的首一幂给出等号。"
+      },
+      "reading": {
+        "en": {
+          "statement": "If the strict unit sublevel set $E(f)$ is connected, is the length $L(f)$ of the unit lemniscate at least $2\\pi$?",
+          "title": "Erdős, Herzog and Piranian’s unit lemniscate length bound for connected sublevel sets",
+          "value": "This target specifies the sharp length threshold under connectedness of the strict unit sublevel set."
+        },
+        "zh": {
+          "statement": "如果严格单位次水平集 $E(f)$ 连通，单位等模线的长度 $L(f)$ 是否至少为 $2\\pi$？",
+          "title": "Erdős、Herzog 和 Piranian 关于连通次水平集的单位等模线长度下界",
+          "value": "这个目标固定了严格单位次水平集连通时的最优长度下界。"
+        }
+      }
+    }
+  }
 }
