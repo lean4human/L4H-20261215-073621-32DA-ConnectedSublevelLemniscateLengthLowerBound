@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $f\\in\\mathbb{C}[z]$ be a monic polynomial of positive degree.",
+      "id": "polynomial-domain",
+      "lean_fragment": "  ∀ (p : ℂ[X]), p.Monic → 1 ≤ p.natDegree →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $E(f)=\\{z\\in\\mathbb{C}:\\lvert f(z)\\rvert<1\\}$.",
+      "id": "strict-sublevel",
+      "lean_fragment": "IsConnected {z : ℂ | ‖p.eval z‖ < 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The unit lemniscate has length $L(f)=\\mathcal{H}^1(\\{z\\in\\mathbb{C}:\\lvert f(z)\\rvert=1\\})$, where $\\mathcal{H}^1$ denotes one-dimensional Hausdorff measure.",
+      "id": "lemniscate-length",
+      "lean_fragment": "noncomputable def unitLemniscateLength (p : ℂ[X]) : ENNReal :=\n  μH[1] {z : ℂ | ‖p.eval z‖ = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If the strict unit sublevel set $E(f)$ is connected, is the length $L(f)$ of the unit lemniscate at least $2\\pi$?",
+      "id": "lower-bound-en",
+      "lean_fragment": "    IsConnected {z : ℂ | ‖p.eval z‖ < 1} →\n    ENNReal.ofReal (2 * Real.pi) ≤ unitLemniscateLength p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "如果严格单位次水平集 $E(f)$ 连通，单位等模线的长度 $L(f)$ 是否至少为 $2\\pi$？",
+      "id": "lower-bound-zh",
+      "lean_fragment": "    IsConnected {z : ℂ | ‖p.eval z‖ < 1} →\n    ENNReal.ofReal (2 * Real.pi) ≤ unitLemniscateLength p",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8ece867ad1f475826c6efafa6902b446ce8263ed",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target formalizes the second question of Problem 12 for every monic complex polynomial of positive degree. It measures the entire unit lemniscate by one-dimensional Hausdorff measure.",
+      "credit": "Paul Erdős, Fritz Herzog and George Piranian posed the question in 1958. Christian Pommerenke proved the affirmative answer in 1959. The zbMATH review, Tao and Tang identify the same result.",
+      "motivation": "Connectedness of the strict unit sublevel set gives a sharp length bound that holds in every positive degree.",
+      "statement": "If the strict unit sublevel set $E(f)$ is connected, is the length $L(f)$ of the unit lemniscate at least $2\\pi$?",
+      "title": "Erdős, Herzog and Piranian’s unit lemniscate length bound for connected sublevel sets"
+    },
+    "zh": {
+      "contribution": "Lean 目标将第 12 题第二问表述为对每个正次数复首一多项式成立的蕴含式，并用一维豪斯多夫测度刻画整个单位等模线的长度。",
+      "credit": "Paul Erdős、Fritz Herzog 和 George Piranian 于 1958 年提出此问。Christian Pommerenke 于 1959 年给出肯定解答。zbMATH 书评及 Tao、Tang 均记载同一结果。",
+      "motivation": "严格单位次水平集连通时，单位等模线有一个适用于每个正次数且可以达到的长度下界。",
+      "statement": "如果严格单位次水平集 $E(f)$ 连通，单位等模线的长度 $L(f)$ 是否至少为 $2\\pi$？",
+      "title": "Erdős、Herzog 和 Piranian 关于连通次水平集的单位等模线长度下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-073621-32DA-ConnectedSublevelLemniscateLengthLowerBound",
+  "review_scope": {
+    "boundary_cases": "模等于 1 的点计入单位等模线。每个正次数的平移首一幂给出等号，包含一次多项式。",
+    "correspondence": {
+      "conclusion": "整个单位等模线的一维豪斯多夫测度至少为 2π。",
+      "correspondence": "固定 README 和 wishpool_target_prop 均保留复系数、首一、正次数、严格次水平集连通性与非严格长度下界。",
+      "definitions": "原刊 §1 式 (1) 定义复首一多项式，紧随其后的文字定义 E(f)={z∈ℂ | |f(z)|<1}。第 12 题将单位等模线写为 |f(z)|=1。",
+      "hypotheses": "f 是正次数的复首一多项式，并且它的严格单位次水平集 E(f) 连通。",
+      "reviewer": "site-review-MLTdE3yK6a6phBZWtRXC7xyro5OPzynIi-B3GoHNHlY",
+      "scope": "复核对象为第 12 题第二问的原文、双语稿、Lean 声明与解答引文。第 12 题第一问处理同次最大长度，第三问在零点受限时求长度下确界。",
+      "source_statement": "EHP 1958 §6 印刷第 142 页第 12 题第二问 “Is the length at least 2π, if E is connected?”"
+    },
+    "dependencies": "静态核对冻结声明中的 Mathlib 导入、复多项式求值、IsConnected、μH[1] 和 ENNReal.ofReal。",
+    "domains": "多项式属 ℂ[X]，取值点属 ℂ，次数属 ℕ，单位等模线的测度属 ENNReal。",
+    "nonvacuity": "每个正次数的复多项式都有根，因而严格次水平集非空。p(z)=zⁿ 给出满足连通前提的实例。",
+    "preparer": "site-publication-8ece867ad1f475826c6efafa6902b446ce8263ed",
+    "reviewer": "site-review-MLTdE3yK6a6phBZWtRXC7xyro5OPzynIi-B3GoHNHlY",
+    "source_sha256": "c6f9a3d78716d991af7626f1d23190f218824df9eb389177e0042e41f2932cd2",
+    "target_digest": "212d7aeb4ef6b34129ae636d17809a4ec928be382239d211a9f5979806004a97"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Fritz Herzog",
+      "George Piranian"
+    ],
+    "locator": "§6, printed p. 142 (PDF p. 18), Problem 12, second question. §1, p. 125, defines the strict unit sublevel set.",
+    "path": "README.md",
+    "prior_credit": "Tao and Tang attribute the affirmative answer to Christian Pommerenke’s 1959 paper. A monic power of the variable attains equality. Tao 和 Tang 均将肯定解答归于 Christian Pommerenke 的 1959 年论文。变量的首一幂给出等号。",
+    "revision": "8ece867ad1f475826c6efafa6902b446ce8263ed",
+    "sha256": "c6f9a3d78716d991af7626f1d23190f218824df9eb389177e0042e41f2932cd2"
+  },
+  "source_digest": "c6f9a3d78716d991af7626f1d23190f218824df9eb389177e0042e41f2932cd2",
+  "sources": {
+    "README.md": {
+      "sha256": "c6f9a3d78716d991af7626f1d23190f218824df9eb389177e0042e41f2932cd2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\nopen scoped MeasureTheory\n\nnoncomputable def unitLemniscateLength (p : ℂ[X]) : ENNReal :=\n  μH[1] {z : ℂ | ‖p.eval z‖ = 1}\n\ndef wishpool_target_prop : Prop :=\n  ∀ (p : ℂ[X]), p.Monic → 1 ≤ p.natDegree →\n    IsConnected {z : ℂ | ‖p.eval z‖ < 1} →\n    ENNReal.ofReal (2 * Real.pi) ≤ unitLemniscateLength p\n",
+    "state": "preparing",
+    "target_digest": "212d7aeb4ef6b34129ae636d17809a4ec928be382239d211a9f5979806004a97"
+  },
+  "target_id": "proposition"
+}
